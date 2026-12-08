@@ -1,0 +1,23 @@
+from __future__ import annotations
+
+from pydantic import Field
+from typing_extensions import NotRequired, TypedDict
+
+from ..core import UNSET, Optional, SdkBaseModel
+from .enums.match_option import MatchOptionOrStr
+
+
+class CostCategoryValues(SdkBaseModel):
+    key: Optional[str] = Field(default=UNSET, alias="Key")
+    values: Optional[list[str]] = Field(default=UNSET, alias="Values")
+    """The specific value of the cost category."""
+
+    match_options: Optional[list[MatchOptionOrStr]] = Field(default=UNSET, alias="MatchOptions")
+    """The match options that you can use to filter your results. MatchOptions is only applicable for actions related to
+    cost category. The default values for MatchOptions is EQUALS and CASE_SENSITIVE."""
+
+
+class CostCategoryValuesDict(TypedDict):
+    key: NotRequired[str]
+    values: NotRequired[list[str]]
+    match_options: NotRequired[list[MatchOptionOrStr]]

@@ -1,0 +1,49 @@
+from enum import Enum
+from typing import Annotated, TypeAlias
+
+from ...core import open_enum_validator
+
+
+class KeyExpressionDimensionValues(str, Enum):
+    """The name of the dimension that you want to filter on."""
+
+    AZ = "AZ"
+    INSTANCE_TYPE = "INSTANCE_TYPE"
+    LINKED_ACCOUNT = "LINKED_ACCOUNT"
+    LINKED_ACCOUNT_NAME = "LINKED_ACCOUNT_NAME"
+    OPERATION = "OPERATION"
+    PURCHASE_TYPE = "PURCHASE_TYPE"
+    REGION = "REGION"
+    SERVICE = "SERVICE"
+    SERVICE_CODE = "SERVICE_CODE"
+    USAGE_TYPE = "USAGE_TYPE"
+    USAGE_TYPE_GROUP = "USAGE_TYPE_GROUP"
+    RECORD_TYPE = "RECORD_TYPE"
+    OPERATING_SYSTEM = "OPERATING_SYSTEM"
+    TENANCY = "TENANCY"
+    SCOPE = "SCOPE"
+    PLATFORM = "PLATFORM"
+    SUBSCRIPTION_ID = "SUBSCRIPTION_ID"
+    LEGAL_ENTITY_NAME = "LEGAL_ENTITY_NAME"
+    INVOICING_ENTITY = "INVOICING_ENTITY"
+    DEPLOYMENT_OPTION = "DEPLOYMENT_OPTION"
+    DATABASE_ENGINE = "DATABASE_ENGINE"
+    CACHE_ENGINE = "CACHE_ENGINE"
+    INSTANCE_TYPE_FAMILY = "INSTANCE_TYPE_FAMILY"
+    BILLING_ENTITY = "BILLING_ENTITY"
+    RESERVATION_ID = "RESERVATION_ID"
+    RESOURCE_ID = "RESOURCE_ID"
+    RIGHTSIZING_TYPE = "RIGHTSIZING_TYPE"
+    SAVINGS_PLANS_TYPE = "SAVINGS_PLANS_TYPE"
+    SAVINGS_PLAN_ARN = "SAVINGS_PLAN_ARN"
+    PAYMENT_OPTION = "PAYMENT_OPTION"
+    RESERVATION_MODIFIED = "RESERVATION_MODIFIED"
+    TAG_KEY = "TAG_KEY"
+    COST_CATEGORY_NAME = "COST_CATEGORY_NAME"
+
+    __str__ = str.__str__
+
+
+KeyExpressionDimensionValuesOrStr: TypeAlias = Annotated[
+    KeyExpressionDimensionValues | str, open_enum_validator(KeyExpressionDimensionValues)
+]

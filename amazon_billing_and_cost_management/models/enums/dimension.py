@@ -1,0 +1,53 @@
+from enum import Enum
+from typing import Annotated, TypeAlias
+
+from ...core import open_enum_validator
+
+
+class Dimension(str, Enum):
+    """The name of the dimension. Each Dimension is available for a different Context. For more information, see
+    Context. LINK_ACCOUNT_NAME and SERVICE_CODE can only be used in CostCategoryRule. PRODUCT_ATTRIBUTE returns the
+    product attribute keys that are available for your costs of supported services, or the values of the key that you
+    specify in DimensionKey. PRODUCT_ATTRIBUTE is supported only in the COST_AND_USAGE context."""
+
+    AZ = "AZ"
+    INSTANCE_TYPE = "INSTANCE_TYPE"
+    LINKED_ACCOUNT = "LINKED_ACCOUNT"
+    PAYER_ACCOUNT = "PAYER_ACCOUNT"
+    LINKED_ACCOUNT_NAME = "LINKED_ACCOUNT_NAME"
+    OPERATION = "OPERATION"
+    PURCHASE_TYPE = "PURCHASE_TYPE"
+    REGION = "REGION"
+    SERVICE = "SERVICE"
+    SERVICE_CODE = "SERVICE_CODE"
+    USAGE_TYPE = "USAGE_TYPE"
+    USAGE_TYPE_GROUP = "USAGE_TYPE_GROUP"
+    RECORD_TYPE = "RECORD_TYPE"
+    OPERATING_SYSTEM = "OPERATING_SYSTEM"
+    TENANCY = "TENANCY"
+    SCOPE = "SCOPE"
+    PLATFORM = "PLATFORM"
+    SUBSCRIPTION_ID = "SUBSCRIPTION_ID"
+    LEGAL_ENTITY_NAME = "LEGAL_ENTITY_NAME"
+    DEPLOYMENT_OPTION = "DEPLOYMENT_OPTION"
+    DATABASE_ENGINE = "DATABASE_ENGINE"
+    CACHE_ENGINE = "CACHE_ENGINE"
+    INSTANCE_TYPE_FAMILY = "INSTANCE_TYPE_FAMILY"
+    BILLING_ENTITY = "BILLING_ENTITY"
+    RESERVATION_ID = "RESERVATION_ID"
+    RESOURCE_ID = "RESOURCE_ID"
+    RIGHTSIZING_TYPE = "RIGHTSIZING_TYPE"
+    SAVINGS_PLANS_TYPE = "SAVINGS_PLANS_TYPE"
+    SAVINGS_PLAN_ARN = "SAVINGS_PLAN_ARN"
+    PAYMENT_OPTION = "PAYMENT_OPTION"
+    AGREEMENT_END_DATE_TIME_AFTER = "AGREEMENT_END_DATE_TIME_AFTER"
+    AGREEMENT_END_DATE_TIME_BEFORE = "AGREEMENT_END_DATE_TIME_BEFORE"
+    INVOICING_ENTITY = "INVOICING_ENTITY"
+    ANOMALY_TOTAL_IMPACT_ABSOLUTE = "ANOMALY_TOTAL_IMPACT_ABSOLUTE"
+    ANOMALY_TOTAL_IMPACT_PERCENTAGE = "ANOMALY_TOTAL_IMPACT_PERCENTAGE"
+    PRODUCT_ATTRIBUTE = "PRODUCT_ATTRIBUTE"
+
+    __str__ = str.__str__
+
+
+DimensionOrStr: TypeAlias = Annotated[Dimension | str, open_enum_validator(Dimension)]
